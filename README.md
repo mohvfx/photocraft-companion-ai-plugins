@@ -28,18 +28,26 @@ Ces modifications sont **requises** pour que les plugins fonctionnent. Le Compan
 
 ### Option A — Binaire compilé (recommandé)
 
-Téléchargez directement le binaire Windows compilé :
+Téléchargez le binaire compilé pour votre plateforme :
 
-**Lien direct de téléchargement :**
-https://raw.githubusercontent.com/mohvfx/photocraft-companion-ai-plugins/master/releases/windows/photocraft-companion-windows-x64.exe
+| Plateforme | Fichier | Lien direct |
+|------------|---------|-------------|
+| Windows x64 | `photocraft-companion-windows-x64.exe` | https://raw.githubusercontent.com/mohvfx/photocraft-companion-ai-plugins/master/releases/windows/photocraft-companion-windows-x64.exe |
+| macOS x86_64 | `photocraft-companion-macos-x64` | `releases/macos/` (à compiler, voir ci-dessous) |
+| macOS ARM64 | `photocraft-companion-macos-arm64` | `releases/macos/` (à compiler, voir ci-dessous) |
+| Linux x86_64 | `photocraft-companion-linux-x64` | `releases/linux/` (à compiler, voir ci-dessous) |
 
-Ou naviguez sur le dépôt : https://github.com/mohvfx/photocraft-companion-ai-plugins/tree/master/releases/windows/
-
-Remplacez votre `photocraft-companion.exe` existant par le binaire téléchargé :
+Remplacez votre `photocraft-companion` existant par le binaire téléchargé :
 
 ```powershell
 # Windows
 Copy-Item releases\windows\photocraft-companion-windows-x64.exe D:\PhotoCraft\photocraft-companion.exe -Force
+
+# macOS / Linux
+chmod +x releases/macos/photocraft-companion-macos-x64
+cp releases/macos/photocraft-companion-macos-x64 /Applications/PhotoCraft/companion
+# ou
+cp releases/linux/photocraft-companion-linux-x64 /opt/photocraft/companion
 ```
 
 ### Option B — Recompilation depuis les sources
@@ -52,9 +60,25 @@ Copy-Item <ce-depot>\crates\* crates\ -Recurse -Force
 cargo build --release -p companion_app
 ```
 
-Le binaire se trouve alors dans `target\release\photocraft-companion.exe`.
+Le binaire se trouve alors dans `target\release\photocraft-companion`.
 
-> **Note :** Les binaires Linux et macOS ne sont pas pré-compilés dans ce dépôt. Compilez depuis les sources sur votre machine cible (voir `cargo build --release`).
+Pour compiler pour une autre plateforme :
+
+```bash
+# macOS x86_64
+rustup target add x86_64-apple-darwin
+cargo build --release -p companion_app --target x86_64-apple-darwin
+
+# macOS ARM64
+rustup target add aarch64-apple-darwin
+cargo build --release -p companion_app --target aarch64-apple-darwin
+
+# Linux x86_64
+rustup target add x86_64-unknown-linux-gnu
+cargo build --release -p companion_app --target x86_64-unknown-linux-gnu
+```
+
+Les binaires produits se trouvent dans `target/<cible>/release/photocraft-companion`.
 
 ---
 
