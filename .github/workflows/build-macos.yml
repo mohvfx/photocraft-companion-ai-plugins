@@ -13,15 +13,7 @@ permissions:
 
 jobs:
   build:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - runner: macos-13   # Intel
-            name: macos-x64
-          - runner: macos-14   # Apple Silicon
-            name: macos-arm64
-    runs-on: ${{ matrix.runner }}
+    runs-on: macos-13
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,13 +31,13 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p mods/releases/macos
-          cp src/target/release/photocraft-companion "mods/releases/macos/photocraft-companion-${{ matrix.name }}"
-          chmod +x "mods/releases/macos/photocraft-companion-${{ matrix.name }}"
+          cp src/target/release/photocraft-companion mods/releases/macos/photocraft-companion-macos-x64
+          chmod +x mods/releases/macos/photocraft-companion-macos-x64
 
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.name }}
-          path: mods/releases/macos/photocraft-companion-${{ matrix.name }}
+          name: macos-x64
+          path: mods/releases/macos/photocraft-companion-macos-x64
 
       - name: Commit binary
         working-directory: mods
@@ -53,11 +45,8 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f "releases/macos/photocraft-companion-${{ matrix.name }}"
+          git add -f releases/macos/photocraft-companion-macos-x64
           git diff --cached --quiet && exit 0
-          git commit -m "ci: add ${{ matrix.name }} binary [skip ci]"
-          for i in 1 2 3; do
-            git pull --rebase --autostash origin master && git push && exit 0
-            sleep 5
-          done
-          exit 1
+          git commit -m "ci: add macOS x64 binary [skip ci]"
+          git pull --rebase --autostash origin master
+          git push
