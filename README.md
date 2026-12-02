@@ -35,7 +35,7 @@ Téléchargez le binaire compilé pour votre plateforme depuis le dossier `relea
 | Windows x64 | `photocraft-companion-windows-x64.exe` | https://raw.githubusercontent.com/mohvfx/photocraft-companion-ai-plugins/master/releases/windows/photocraft-companion-windows-x64.exe |
 | macOS x86_64 | `photocraft-companion-macos-x64` | `releases/macos/` — à compiler (voir ci-dessous) |
 | macOS ARM64 | `photocraft-companion-macos-arm64` | `releases/macos/` — à compiler (voir ci-dessous) |
-| Linux x86_64 | `photocraft-companion-linux-x64` | `releases/linux/` — à compiler (voir ci-dessous) |
+| Linux x86_64 | `photocraft-companion-linux-x64` | https://raw.githubusercontent.com/mohvfx/photocraft-companion-ai-plugins/master/releases/linux/photocraft-companion-linux-x64 |
 
 Remplacez votre `photocraft-companion` existant par le binaire téléchargé :
 
@@ -44,10 +44,9 @@ Remplacez votre `photocraft-companion` existant par le binaire téléchargé :
 Copy-Item releases\windows\photocraft-companion-windows-x64.exe D:\PhotoCraft\photocraft-companion.exe -Force
 
 # macOS / Linux
-chmod +x releases/macos/photocraft-companion-macos-x64
-cp releases/macos/photocraft-companion-macos-x64 /Applications/PhotoCraft/companion
-# ou
+chmod +x releases/linux/photocraft-companion-linux-x64
 cp releases/linux/photocraft-companion-linux-x64 /opt/photocraft/companion
+# macOS : voir Option B (binaire non pré-compilé)
 ```
 
 ### Option B — Recompilation depuis les sources
