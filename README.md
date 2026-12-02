@@ -28,11 +28,12 @@ Ces modifications sont **requises** pour que les plugins fonctionnent. Le Compan
 
 ### Option A — Binaire compilé (recommandé)
 
-Téléchargez le binaire compilé pour votre plateforme depuis le dossier `releases/` de ce dépôt :
+Téléchargez directement le binaire Windows compilé :
 
-| Plateforme | Fichier | Chemin dans ce dépôt |
-|------------|---------|----------------------|
-| Windows x64 | `photocraft-companion-windows-x64.exe` | `releases/windows/` |
+**Lien direct de téléchargement :**
+https://raw.githubusercontent.com/mohvfx/photocraft-companion-ai-plugins/master/releases/windows/photocraft-companion-windows-x64.exe
+
+Ou naviguez sur le dépôt : https://github.com/mohvfx/photocraft-companion-ai-plugins/tree/master/releases/windows/
 
 Remplacez votre `photocraft-companion.exe` existant par le binaire téléchargé :
 
