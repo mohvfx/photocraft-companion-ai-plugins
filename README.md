@@ -28,7 +28,18 @@ Ces modifications sont **requises** pour que les plugins fonctionnent. Le Compan
 
 ### Option A — Binaire compilé (recommandé)
 
-Remplacez `D:\PhotoCraft\photocraft-companion.exe` par le binaire recompilé fourni avec ce dépôt (ou recompilez depuis les sources).
+Téléchargez le binaire compilé pour votre plateforme depuis le dossier `releases/` de ce dépôt :
+
+| Plateforme | Fichier | Chemin dans ce dépôt |
+|------------|---------|----------------------|
+| Windows x64 | `photocraft-companion-windows-x64.exe` | `releases/windows/` |
+
+Remplacez votre `photocraft-companion.exe` existant par le binaire téléchargé :
+
+```powershell
+# Windows
+Copy-Item releases\windows\photocraft-companion-windows-x64.exe D:\PhotoCraft\photocraft-companion.exe -Force
+```
 
 ### Option B — Recompilation depuis les sources
 
@@ -41,6 +52,8 @@ cargo build --release -p companion_app
 ```
 
 Le binaire se trouve alors dans `target\release\photocraft-companion.exe`.
+
+> **Note :** Les binaires Linux et macOS ne sont pas pré-compilés dans ce dépôt. Compilez depuis les sources sur votre machine cible (voir `cargo build --release`).
 
 ---
 
