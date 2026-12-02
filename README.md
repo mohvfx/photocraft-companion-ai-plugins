@@ -17,7 +17,7 @@ Ces modifications sont **requises** pour que les plugins fonctionnent. Le Compan
 | `crates/core_contracts/src/plugin/tests.rs` | Tests de désérialisation des nouveaux variants et champs |
 | `crates/ai_engine/src/lib.rs` | Déclaration des modules `face_restoration` et `noise_reduction` |
 | `crates/ai_engine/src/face_restoration.rs` | Moteur GFPGAN : détection YuNet, alignement par landmarks, inférence ONNX, masque facial, feathering, color matching, collage |
-| `crates/ai_engine/src/noise_reduction.rs` | Moteur SCUNet : padding symétrique (multiple de 64), inférence ONNX, mélange intensity 0–100 % |
+| `crates/ai_engine/src/noise_reduction.rs` | Moteur SCUNet : padding symétrique (multiple de 64), inférence ONNX, mélange intensité 0–100 % |
 | `crates/ai_engine/src/plugin_adapter.rs` | Routage des deux nouvelles tâches, résolution des modèles par rôle (`face_detector`, `face_restoration`, `noise_reduction`), sous-actions `all_faces` / `single_face` |
 | `crates/ai_engine/src/tiling.rs` | Logs de session ONNX (DirectML/CPU) |
 | `crates/plugin_validator/src/packager.rs` | Exclusion des fichiers `.onnx.data` (poids externes) des archives `.pcpl` |
@@ -28,14 +28,14 @@ Ces modifications sont **requises** pour que les plugins fonctionnent. Le Compan
 
 ### Option A — Binaire compilé (recommandé)
 
-Téléchargez le binaire compilé pour votre plateforme :
+Téléchargez le binaire compilé pour votre plateforme depuis le dossier `releases/` de ce dépôt :
 
 | Plateforme | Fichier | Lien direct |
 |------------|---------|-------------|
 | Windows x64 | `photocraft-companion-windows-x64.exe` | https://raw.githubusercontent.com/mohvfx/photocraft-companion-ai-plugins/master/releases/windows/photocraft-companion-windows-x64.exe |
-| macOS x86_64 | `photocraft-companion-macos-x64` | `releases/macos/` (à compiler, voir ci-dessous) |
-| macOS ARM64 | `photocraft-companion-macos-arm64` | `releases/macos/` (à compiler, voir ci-dessous) |
-| Linux x86_64 | `photocraft-companion-linux-x64` | `releases/linux/` (à compiler, voir ci-dessous) |
+| macOS x86_64 | `photocraft-companion-macos-x64` | `releases/macos/` — à compiler (voir ci-dessous) |
+| macOS ARM64 | `photocraft-companion-macos-arm64` | `releases/macos/` — à compiler (voir ci-dessous) |
+| Linux x86_64 | `photocraft-companion-linux-x64` | `releases/linux/` — à compiler (voir ci-dessous) |
 
 Remplacez votre `photocraft-companion` existant par le binaire téléchargé :
 
@@ -78,7 +78,7 @@ rustup target add x86_64-unknown-linux-gnu
 cargo build --release -p companion_app --target x86_64-unknown-linux-gnu
 ```
 
-Les binaires produits se trouvent dans `target/<cible>/release/photocraft-companion`.
+Les binaires produits se trouvent dans `target/<cible>/release/photocraft-companion`. Déposez-les ensuite dans le dossier `releases/<plateforme>/` de ce dépôt pour les partager.
 
 ---
 
@@ -127,7 +127,7 @@ Modèle requis (téléchargé automatiquement) :
 
 - Dénoisage SCUNet Color Real PSNR (ONNX, CPU)
 - Dimensions doit être multiple de 64 (padding symétrique automatique sinon)
-- **Force réglable** (0–100 %) via `noise_reduction_strength` (mélange original / dénoisé)
+- **Force réglable** (0–100 %) via `noise_reduction_strength`
 - Nouvelle layer par défaut
 
 ---
